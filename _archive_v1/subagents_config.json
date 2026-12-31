@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "preset": "all_flash",
+  "bindings": {
+    "explore_context": {
+      "tier": "flash"
+    },
+    "scene_beats": {
+      "tier": "flash"
+    },
+    "draft_chapter": {
+      "tier": "flash"
+    },
+    "deai_polish": {
+      "tier": "flash"
+    },
+    "review_qc": {
+      "tier": "flash"
+    },
+    "audit_persona": {
+      "tier": "flash"
+    },
+    "dungeon_physics": {
+      "tier": "flash"
+    },
+    "faction_agenda_matrix": {
+      "tier": "flash"
+    }
+  },
+  "nodes": {
+    "explore_context": {
+      "subagent_type": "novel_context_scout",
+      "role": "前情探索与状态对齐总账员",
+      "tier": "flash"
+    },
+    "scene_beats": {
+      "subagent_type": "novel_chapter_writer",
+      "role": "单章分场骨架与悬念架构师",
+      "tier": "flash"
+    },
+    "draft_chapter": {
+      "subagent_type": "novel_chapter_writer",
+      "role": "长篇小说主笔作家",
+      "tier": "flash"
+    },
+    "deai_polish": {
+      "subagent_type": "novel_deai_polisher",
+      "role": "去AI味与文风校准专家",
+      "tier": "flash"
+    },
+    "review_qc": {
+      "subagent_type": "novel_qc_reviewer",
+      "role": "历史考据主编与反吃书盲审员",
+      "tier": "flash"
+    },
+    "audit_persona": {
+      "subagent_type": "novel_persona_auditor",
+      "role": "角色人设与行为边界稽查官",
+      "tier": "flash"
+    },
+    "dungeon_physics": {
+      "subagent_type": "novel_dungeon_architect",
+      "role": "副本物理规则架构师",
+      "tier": "flash"
+    },
+    "faction_agenda_matrix": {
+      "subagent_type": "novel_faction_schemer",
+      "role": "势力暗线与动机设计师",
+      "tier": "flash"
+    }
+  }
+}

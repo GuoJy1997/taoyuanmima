@@ -1,6 +1,7 @@
-# 编辑器/工具生成目录
+# 编辑器与本地缓存
 .qoder/
 .trae-skills/
-
-# Python 缓存
 __pycache__/
+_archive_v1/taoyuanmima-master/
+
+# 注：_archive_v1/ 为 1.0 历史封存区，创作过程禁止读取

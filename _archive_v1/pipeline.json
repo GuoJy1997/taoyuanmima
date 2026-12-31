@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "updatedAt": "2026-09-26T03:39:59Z",
+  "params": {
+    "chapter_num": 59,
+    "chapter_pad": "59",
+    "chapter_pad3": "059",
+    "chapter_title": "破壁者林栩",
+    "volume_num": 3,
+    "volume_pad": "03",
+    "volume_name": "副本三_张掖将军·马踏飞燕",
+    "genre": "历史悬疑 × 规则怪谈 × 东汉边塞",
+    "tone": "考据冷硬、感官惊悚、认知重组、战术求生",
+    "style_archetype": "十日终焉×诡舍×鬼吹灯",
+    "classical_ratio": "现代通俗白话占比 90%~95%",
+    "psychological_depth": "受限第三人称，推理只用当场证据，保留生理应激与行为细节",
+    "target_words": 2300,
+    "chapter_outline": "副本3故事.md",
+    "chapter_outline_heading": "Ch 59 破壁者林栩",
+    "chapter_previous": "正文/058-第58章-光锥之焚.md",
+    "chapter_output": "正文/059-第59章-破壁者林栩.md",
+    "chapter_prev_num": 58,
+    "chapter_prev_pad": "58",
+    "chapter_prev_pad3": "058"
+  },
+  "running_node": null,
+  "running_since": null,
+  "nodes": {
+    "explore_context": {
+      "kind": "agent",
+      "role": "副本前情探索与状态对齐总账员",
+      "status": "stale",
+      "inputs": {
+        "handoff.md": "sha256:f6c5ad68e52fa054e532fdc0f05710a1b355f4b9e66beab7bd90562de4e62888",
+        "人物小传.md": "sha256:c221b6e9318109e00d2fcd38bf1867c6755c27cbf1642bb0580c7759f00f237c",
+        "副本3设定.md": "sha256:fad17a5c5c55d6ce266cb8d464ce56312baa07496f0231f0e8bc5135d3a960d1",
+        "副本3故事.md": "sha256:902922f02fbead9c2cc83b809771ddf35e770b72036cf9406185770c3eca4dea",
+        "伏笔总表3.md": "sha256:7eba3b31a3879d78ff0076fb469932a60386b6d0c2f5d9404b4df3737d8dd561",
+        "设定/事实账本/snapshot.json": "sha256:41aea0c51278f938cfc1186c7f2a124219a25e09b5aaeba3d4db0430bac5a2af",
+        "正文/055-第55章-血色孤烟.md": "sha256:e840d50d040b31564621e5ce9e01d7679d13631f8326a87200cf8bdb2380dbc5",
+        "正文/056-第56章-孤立系统.md": "sha256:7affb496195cb89b3c735f57236e78064eb97a1830b14a4c50a8a4396e331951",
+        "正文/057-第57章-沙下呜咽.md": "sha256:02f4094434dce07fe33890f58b4ca394ca9f06b41f6b11a348333d37a558542b",
+        "正文/058-第58章-光锥之焚.md": "sha256:86b5cb705c1046b33dbf3ed7a1185058b8b02b21f0f133c046be6a195fa30958"
+      },
+      "outputs": [
+        "工作区/第59章/01_前情与状态上下文.md"
+      ],
+      "staleBecause": "产物文件尚未生成: 工作区/第59章/01_前情与状态上下文.md",
+      "running": false,
+      "runningSince": null,
+      "model": "qfmodel",
+      "model_tier": "flash",
+      "model_origin": "role-mapped",
+      "subagent_type": "novel_context_scout"
+    },
+    "scene_beats": {
+      "kind": "agent",
+      "role": "单章分场骨架与悬念架构师",
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/01_前情与状态上下文.md": null,
+        "副本3故事.md": "sha256:902922f02fbead9c2cc83b809771ddf35e770b72036cf9406185770c3eca4dea",
+        "正文/058-第58章-光锥之焚.md": "sha256:86b5cb705c1046b33dbf3ed7a1185058b8b02b21f0f133c046be6a195fa30958"
+      },
+      "outputs": [
+        "工作区/第59章/01_5_分场节拍表.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/01_前情与状态上下文.md",
+      "running": false,
+      "runningSince": null,
+      "model": "qfmodel",
+      "model_tier": "flash",
+      "model_origin": "role-mapped",
+      "subagent_type": "novel_chapter_writer"
+    },
+    "draft_chapter": {
+      "kind": "agent",
+      "role": "历史悬疑小说主笔作家",
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/01_前情与状态上下文.md": null,
+        "工作区/第59章/01_5_分场节拍表.md": null,
+        "人物小传.md": "sha256:c221b6e9318109e00d2fcd38bf1867c6755c27cbf1642bb0580c7759f00f237c",
+        "副本3设定.md": "sha256:fad17a5c5c55d6ce266cb8d464ce56312baa07496f0231f0e8bc5135d3a960d1",
+        "副本3故事.md": "sha256:902922f02fbead9c2cc83b809771ddf35e770b72036cf9406185770c3eca4dea",
+        "正文/058-第58章-光锥之焚.md": "sha256:86b5cb705c1046b33dbf3ed7a1185058b8b02b21f0f133c046be6a195fa30958",
+        "assets/voice_sample.md": "sha256:2df315d9cf60ee2249b75f25916df2d1e7ed31b74b37761e90232a0eeb11549f"
+      },
+      "outputs": [
+        "工作区/第59章/02_正文初稿.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/01_前情与状态上下文.md, 工作区/第59章/01_5_分场节拍表.md",
+      "running": false,
+      "runningSince": null,
+      "model": "qfmodel",
+      "model_tier": "flash",
+      "model_origin": "role-mapped",
+      "subagent_type": "novel_chapter_writer"
+    },
+    "deai_polish": {
+      "kind": "agent",
+      "role": "去AI味与历史悬疑文风校准专家",
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/02_正文初稿.md": null,
+        "工作区/第59章/01_前情与状态上下文.md": null,
+        "工作区/第59章/01_5_分场节拍表.md": null,
+        "assets/voice_sample.md": "sha256:2df315d9cf60ee2249b75f25916df2d1e7ed31b74b37761e90232a0eeb11549f"
+      },
+      "outputs": [
+        "工作区/第59章/03_去AI味润色稿.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/02_正文初稿.md, 工作区/第59章/01_前情与状态上下文.md, 工作区/第59章/01_5_分场节拍表.md",
+      "running": false,
+      "runningSince": null,
+      "model": "qmodel_38max",
+      "model_tier": "flash",
+      "model_origin": "role-mapped",
+      "subagent_type": "novel_deai_polisher"
+    },
+    "check_zhuque": {
+      "kind": "command",
+      "role": "本地文风统计门禁",
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/03_去AI味润色稿.md": null
+      },
+      "outputs": [
+        "工作区/第59章/03_3_朱雀检测报告.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/03_去AI味润色稿.md",
+      "running": false,
+      "runningSince": null
+    },
+    "zhuque_api_final": {
+      "kind": "command",
+      "role": "朱雀API终审（须配置密钥并经作者同意上传未发布稿后执行）",
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/03_去AI味润色稿.md": null
+      },
+      "outputs": [
+        "工作区/第59章/03_4_朱雀API终审报告.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/03_去AI味润色稿.md",
+      "running": false,
+      "runningSince": null
+    },
+    "audit_persona": {
+      "kind": "agent",
+      "role": "角色人设与行为边界稽查官",
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/03_去AI味润色稿.md": null,
+        "工作区/第59章/01_前情与状态上下文.md": null,
+        "人物小传.md": "sha256:c221b6e9318109e00d2fcd38bf1867c6755c27cbf1642bb0580c7759f00f237c",
+        "副本3设定.md": "sha256:fad17a5c5c55d6ce266cb8d464ce56312baa07496f0231f0e8bc5135d3a960d1",
+        "副本3故事.md": "sha256:902922f02fbead9c2cc83b809771ddf35e770b72036cf9406185770c3eca4dea",
+        "正文/058-第58章-光锥之焚.md": "sha256:86b5cb705c1046b33dbf3ed7a1185058b8b02b21f0f133c046be6a195fa30958"
+      },
+      "outputs": [
+        "工作区/第59章/03_5_人设审查报告.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/03_去AI味润色稿.md, 工作区/第59章/01_前情与状态上下文.md",
+      "running": false,
+      "runningSince": null,
+      "model": "qmodel_38max",
+      "model_tier": "flash",
+      "model_origin": "role-mapped",
+      "subagent_type": "novel_persona_auditor"
+    },
+    "review_qc": {
+      "kind": "agent",
+      "role": "历史考据主编与反吃书盲审员",
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/03_去AI味润色稿.md": null,
+        "工作区/第59章/01_前情与状态上下文.md": null,
+        "工作区/第59章/01_5_分场节拍表.md": null,
+        "工作区/第59章/03_5_人设审查报告.md": null,
+        "副本3故事.md": "sha256:902922f02fbead9c2cc83b809771ddf35e770b72036cf9406185770c3eca4dea",
+        "正文/058-第58章-光锥之焚.md": "sha256:86b5cb705c1046b33dbf3ed7a1185058b8b02b21f0f133c046be6a195fa30958",
+        "副本3设定.md": "sha256:fad17a5c5c55d6ce266cb8d464ce56312baa07496f0231f0e8bc5135d3a960d1",
+        "伏笔总表3.md": "sha256:7eba3b31a3879d78ff0076fb469932a60386b6d0c2f5d9404b4df3737d8dd561",
+        "人物小传.md": "sha256:c221b6e9318109e00d2fcd38bf1867c6755c27cbf1642bb0580c7759f00f237c"
+      },
+      "outputs": [
+        "工作区/第59章/04_盲审质检报告.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/03_去AI味润色稿.md, 工作区/第59章/01_前情与状态上下文.md, 工作区/第59章/01_5_分场节拍表.md, 工作区/第59章/03_5_人设审查报告.md",
+      "running": false,
+      "runningSince": null,
+      "model": "qmodel_38max",
+      "model_tier": "flash",
+      "model_origin": "role-mapped",
+      "subagent_type": "novel_qc_reviewer"
+    },
+    "author_accept": {
+      "kind": "human",
+      "role": null,
+      "status": "blocked",
+      "inputs": {
+        "工作区/第59章/03_去AI味润色稿.md": null,
+        "工作区/第59章/03_3_朱雀检测报告.md": null,
+        "工作区/第59章/03_4_朱雀API终审报告.md": null,
+        "工作区/第59章/04_盲审质检报告.md": null,
+        "工作区/第59章/03_5_人设审查报告.md": null
+      },
+      "outputs": [
+        "正文/059-第59章-破壁者林栩.md"
+      ],
+      "staleBecause": "输入文件缺失: 工作区/第59章/03_去AI味润色稿.md, 工作区/第59章/03_3_朱雀检测报告.md, 工作区/第59章/03_4_朱雀API终审报告.md, 工作区/第59章/04_盲审质检报告.md, 工作区/第59章/03_5_人设审查报告.md",
+      "running": false,
+      "runningSince": null,
+      "ask": "请作者核验第59章润色稿及全部报告，确认后才能归档至正文/059-第59章-破壁者林栩.md；不得替作者放行，若目标已存在必须先核对并取得覆盖许可。",
+      "ackAt": null
+    },
+    "novel_stats": {
+      "kind": "command",
+      "role": null,
+      "status": "blocked",
+      "inputs": {
+        "正文/059-第59章-破壁者林栩.md": null
+      },
+      "outputs": [
+        "工作区/第59章/05_章节统计.json"
+      ],
+      "staleBecause": "输入文件缺失: 正文/059-第59章-破壁者林栩.md",
+      "running": false,
+      "runningSince": null
+    }
+  }
+}

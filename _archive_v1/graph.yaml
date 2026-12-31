@@ -1,0 +1,306 @@
+version: 1
+name: novel-taoyuan-code
+params:
+  chapter_num: 59
+  chapter_pad: '59'
+  chapter_pad3: '059'
+  chapter_title: 破壁者林栩
+  volume_num: 3
+  volume_pad: '03'
+  volume_name: 副本三_张掖将军·马踏飞燕
+  genre: 历史悬疑 × 规则怪谈 × 东汉边塞
+  tone: 考据冷硬、感官惊悚、认知重组、战术求生
+  style_archetype: 十日终焉×诡舍×鬼吹灯
+  classical_ratio: 现代通俗白话占比 90%~95%
+  psychological_depth: 受限第三人称，推理只用当场证据，保留生理应激与行为细节
+  target_words: 2300
+  chapter_outline: 副本3故事.md
+  chapter_outline_heading: Ch 59 破壁者林栩
+  chapter_previous: 正文/058-第58章-光锥之焚.md
+  chapter_output: 正文/059-第59章-破壁者林栩.md
+nodes:
+  explore_context:
+    kind: agent
+    role: 副本前情探索与状态对齐总账员
+    subagent_type: novel_context_scout
+    model_tier: flash
+    prompt: |
+      为《桃园密码》第59章《破壁者林栩》整理前情与状态任务卡，不写正文，不改设定或事实账本。
+      章号对齐：正文已到058《光锥之焚》，handoff.md指定下一章059《破壁者林栩》。
+      《副本3故事.md》章号已与正文统一，第59章对应其中“Ch 59 破壁者林栩”；
+      不得误取“Ch 61 渴杀”，也不得提前写下一节“Ch 60 绝域残简”。
+      读取全部inputs，逐条注明事实来源。snapshot.json只更新到第50章，不能当作第58章现状；
+      handoff、设定和大纲若与已写正文矛盾，列出差异，不以旧摘要覆盖正文，也不擅自裁定重大设定冲突。
+      本章承接程浩三秒脱水沙化后，仍是第一天深夜。现场幸存7人：顾君、白艺、秦华、林栩、郑伟、周斌、赵晓丽。
+      张洋、老莫、苏晚晴留守现实，不得进入当前现场；秦华的暗桩身份不可向角色泄露。
+      核心目标：承接林栩在058结尾已总结光源禁忌的状态，写认知冲击的余波与合作形成，不能重置为完全不信。
+      他接受顾君基于观察的判断，以军事素养带队借换防与阴影进入要塞内院。不得提前发现撤军汉简或让郑伟死亡。
+      必须输出：前章结尾承接点、7人位置/伤势/装备/认知三栏表、场景时段、称谓边界、线索推进与章末目标。
+      单列待解决冲突：未显形状态下拾取和递交无主断刃的条件；光源规则与测量仪器使用边界；
+      已消耗的古墨不得复活；科学解释须区分角色假说、世界内规则与现实科学，不凭空新增阈值或豁免。
+      输出YAML头部含chapter_num: 59及blocking_issues列表。无法从输入消解的规则矛盾须列入blocking_issues；
+      调度者必须在起草前停下核验，不可用高分或篇幅达标代替此核验。
+      输出仅限本节点outputs，其他状态写回由主调度者负责。
+    inputs:
+      - handoff.md
+      - 人物小传.md
+      - 副本3设定.md
+      - 副本3故事.md
+      - 伏笔总表3.md
+      - 设定/事实账本/snapshot.json
+      - 正文/055-第55章-血色孤烟.md
+      - 正文/056-第56章-孤立系统.md
+      - 正文/057-第57章-沙下呜咽.md
+      - '{chapter_previous}'
+    outputs:
+      - 工作区/第{chapter_pad}章/01_前情与状态上下文.md
+    skills:
+      - novel-memory-ledger
+      - novel-context-curator
+      - novel-clue-foreshadowing
+      - novel-character-guardian
+    assert:
+      min_words: 300
+  scene_beats:
+    kind: agent
+    after:
+      - explore_context
+    role: 单章分场骨架与悬念架构师
+    subagent_type: novel_chapter_writer
+    model_tier: flash
+    prompt: |
+      只规划第59章《破壁者林栩》的分场节拍，不写正文。先检查任务卡blocking_issues，非空即停止并报告。
+      大纲对应“Ch 59 破壁者林栩”，不是“Ch 61 渴杀”。承接058末尾林栩已领悟光源禁忌，
+      以认知余震、建立协作、识别换防空隙、七人沿暗影潜入内院构成3~4个节拍。
+      每个节拍列目标、阻碍、代价、视角证据及五感锚点；章末止于进入内院后的压力，不提前解读汉简。
+      断刃交接必须遵守任务卡核实的观测边界，不能把“无主”自行等同于“允许搬运”。
+      顾君的算法化推理留在内心，外部对白说人话；对白预期25%~40%，不用机械接话凑比例。
+      若输入不足以安全执行大纲，停止，不生成假定已解决的节拍。输出仅限本节点outputs。
+    inputs:
+      - 工作区/第{chapter_pad}章/01_前情与状态上下文.md
+      - '{chapter_outline}'
+      - '{chapter_previous}'
+    outputs:
+      - 工作区/第{chapter_pad}章/01_5_分场节拍表.md
+    skills:
+      - novel-scene-tension
+      - novel-scene-pacing
+    assert:
+      min_words: 300
+  draft_chapter:
+    kind: agent
+    after:
+      - scene_beats
+    role: 历史悬疑小说主笔作家
+    subagent_type: novel_chapter_writer
+    model_tier: flash
+    prompt: |
+      撰写第59章《破壁者林栩》，严格执行任务卡与分场表；blocking_issues未解决则停止。
+      大纲取《副本3故事.md》的“Ch 59 破壁者林栩”，承接058《光锥之焚》。
+      目标2000~2500字，对白25%~40%，给主要角色的动作、判断与生理反应留足篇幅。
+      顾君受限第三人称，算法思考仅留在内心，对外用常人能懂的语言；不窥探林栩或秦华内心。
+      林栩已知道光源禁忌，认知重组不能写成失忆式重新讲课；合作用风险判断和战术行动兑现。
+      秦华维持可靠队友身份，不越界做历史考据，不泄露暗桩；白艺只依据实测和已知现象作有限推断。
+      七人借换防与阴影进入内院；断刃交接遵循核验后的规则。不得新增死亡、提前显形、提前揭开撤军史实，
+      不得把已耗尽古墨写回装备，不凭空添加安全区或新规则，不新增游戏系统播报。
+      保留现代通俗白话与具体感官细节，避免套路比喻、说明书式科普、无营养对白。
+      写入带章节元信息的初稿，仅限outputs，不写正式正文目录、不改状态或设定。
+    inputs:
+      - 工作区/第{chapter_pad}章/01_前情与状态上下文.md
+      - 工作区/第{chapter_pad}章/01_5_分场节拍表.md
+      - 人物小传.md
+      - 副本3设定.md
+      - '{chapter_outline}'
+      - '{chapter_previous}'
+      - assets/voice_sample.md
+    outputs:
+      - 工作区/第{chapter_pad}章/02_正文初稿.md
+    assert:
+      min_words: 2000
+      max_words: 2500
+      addressing_check: true
+      epistemic_check: true
+  deai_polish:
+    kind: agent
+    after:
+      - draft_chapter
+    role: 去AI味与历史悬疑文风校准专家
+    subagent_type: novel_deai_polisher
+    model_tier: flash
+    prompt: |
+      润色第59章《破壁者林栩》，不改变已确认剧情、角色认知、场景时段与规则边界。
+      依据任务卡与语言样本，去除套路词、解释性旁白和机械排比，以具体动作、感官和对话还原压力。
+      本章是汉塞深夜潜入，不得混入第51章的论坛、雪梨汤、探望张洋等现实场景。
+      保留林栩从认知冲击走向战术协作的过程，不能削掉心理因果以追求句长统计。
+      顾君算法思考留在内心；白艺不把假说当实测；秦华不泄密；断刃交接不得突破任务卡边界。
+      字数2000~2500，对白25%~40%，长短句自然交替，不用密集碎短句制造新的机械感。
+      输出带元信息的润色稿，仅限outputs；不得自行上传外部检测服务或修改正式正文。
+    skills:
+      - story-deslop
+      - novel-deai-humanizer
+      - novel-sensory-grounding
+      - novel-anti-cliche
+    inputs:
+      - 工作区/第{chapter_pad}章/02_正文初稿.md
+      - 工作区/第{chapter_pad}章/01_前情与状态上下文.md
+      - 工作区/第{chapter_pad}章/01_5_分场节拍表.md
+      - assets/voice_sample.md
+    outputs:
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+    assert:
+      min_words: 2000
+      max_words: 2500
+      addressing_check: true
+      epistemic_check: true
+  check_zhuque:
+    kind: command
+    after:
+      - deai_polish
+    role: 本地文风统计门禁
+    run:
+      - python
+      - D:/novel/novel-flow/shared/check_humanness.py
+      - --input
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+      - --output
+      - 工作区/第{chapter_pad}章/03_3_朱雀检测报告.md
+      - --min-score
+      - '80'
+    inputs:
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+    outputs:
+      - 工作区/第{chapter_pad}章/03_3_朱雀检测报告.md
+    assert:
+      min_score: 80
+      score_field: overall
+  zhuque_api_final:
+    kind: command
+    after:
+      - check_zhuque
+    role: 朱雀API终审（须配置密钥并经作者同意上传未发布稿后执行）
+    run:
+      - python
+      - D:/novel/novel-flow/shared/check_zhuque_api.py
+      - --input
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+      - --output
+      - 工作区/第{chapter_pad}章/03_4_朱雀API终审报告.md
+      - --min-score
+      - '60'
+    inputs:
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+    outputs:
+      - 工作区/第{chapter_pad}章/03_4_朱雀API终审报告.md
+    assert:
+      min_score: 60
+      score_field: overall
+  audit_persona:
+    kind: agent
+    after:
+      - zhuque_api_final
+    role: 角色人设与行为边界稽查官
+    subagent_type: novel_persona_auditor
+    model_tier: flash
+    prompt: |
+      独立审查第59章《破壁者林栩》的7人现场与知情边界，只写报告，不改润色稿。
+      对照058结尾与任务卡，检查林栩是否被重置认知、是否以战术行动建立合作；
+      检查顾君受限视角与内外思维分层、白艺观察和推测分层、秦华可靠伪装与知识边界。
+      张洋、老莫、苏晚晴不在现场；程浩已死，不得复活；不得泄露后续死亡、誓师显形或程延暗线。
+      断刃拾取交接是否有已核实依据，是否自造“无主即安全”豁免；称谓与对白是否自然。
+      对白目标25%~40%，主要人物动作与心理不可被碎嘴挤压。逐项给出原句证据与修改建议。
+      大纲对应“Ch 59 破壁者林栩”。存在未解决的重大规则或认知矛盾须判不通过。
+      报告最后一行必须为真实评分的JSON，不照抄示例分数：
+      SCORES: {"overall": 0, "persona": 0, "addressing": 0, "epistemic_boundary": 0, "dialogue_balance": 0}
+    skills:
+      - novel-lore-enforcer
+      - novel-consistency-auditor
+      - novel-character-guardian
+    inputs:
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+      - 工作区/第{chapter_pad}章/01_前情与状态上下文.md
+      - 人物小传.md
+      - 副本3设定.md
+      - '{chapter_outline}'
+      - '{chapter_previous}'
+    outputs:
+      - 工作区/第{chapter_pad}章/03_5_人设审查报告.md
+    assert:
+      score_field: overall
+      min_score: 80
+      min_scores:
+        overall: 80
+        persona: 80
+        addressing: 80
+        epistemic_boundary: 80
+  review_qc:
+    kind: agent
+    after:
+      - audit_persona
+    role: 历史考据主编与反吃书盲审员
+    subagent_type: novel_qc_reviewer
+    model_tier: flash
+    prompt: |
+      独立盲审第59章《破壁者林栩》，不是“Ch 61 渴杀”。
+      核对058结尾到本章的连续性、认知余波到协作再到潜入的因果、七人生存与装备状态，
+      检查规则边界是否被改写、是否提前揭晓汉简/军令/暗桩或新增死亡。
+      顾君内心可用算法框架，对外对白应为自然人话；历史知识、科学事实和小说机制必须区分。
+      逐段审查任务卡blocking_issues是否真正消解，不能靠解释性旁白或未经授权的新规则糊过去。
+      字数2000~2500、对白25%~40%，检查长段是否拖沓而不是机械插话。
+      不将旧兰亭专用禁忌套到汉塞。给出带原句定位的证据、严重程度及修改建议；只写报告。
+      报告最后一行必须为真实评分的JSON，不照抄示例分数：
+      SCORES: {"overall": 0, "rules": 0, "ooc": 0, "addressing": 0, "dialogue_density": 0}
+    skills:
+      - novel-memory-ledger
+      - story-review
+      - novel-lore-enforcer
+      - novel-consistency-auditor
+      - novel-pacing-evaluator
+    inputs:
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+      - 工作区/第{chapter_pad}章/01_前情与状态上下文.md
+      - 工作区/第{chapter_pad}章/01_5_分场节拍表.md
+      - 工作区/第{chapter_pad}章/03_5_人设审查报告.md
+      - '{chapter_outline}'
+      - '{chapter_previous}'
+      - 副本3设定.md
+      - 伏笔总表3.md
+      - 人物小传.md
+    outputs:
+      - 工作区/第{chapter_pad}章/04_盲审质检报告.md
+    assert:
+      score_field: overall
+      min_score: 80
+      min_scores:
+        overall: 80
+        rules: 80
+        addressing: 80
+  author_accept:
+    kind: human
+    after:
+      - review_qc
+    ask: 请作者核验第59章润色稿及全部报告，确认后才能归档至正文/059-第59章-破壁者林栩.md；不得替作者放行，若目标已存在必须先核对并取得覆盖许可。
+    inputs:
+      - 工作区/第{chapter_pad}章/03_去AI味润色稿.md
+      - 工作区/第{chapter_pad}章/03_3_朱雀检测报告.md
+      - 工作区/第{chapter_pad}章/03_4_朱雀API终审报告.md
+      - 工作区/第{chapter_pad}章/04_盲审质检报告.md
+      - 工作区/第{chapter_pad}章/03_5_人设审查报告.md
+    outputs:
+      - '{chapter_output}'
+  novel_stats:
+    kind: command
+    after:
+      - author_accept
+    run:
+      - python
+      - D:/novel/novel-flow/shared/novel_stats.py
+      - --project
+      - .
+      - --chapter
+      - '{chapter_output}'
+      - --output
+      - 工作区/第{chapter_pad}章/05_章节统计.json
+    inputs:
+      - '{chapter_output}'
+    outputs:
+      - 工作区/第{chapter_pad}章/05_章节统计.json
